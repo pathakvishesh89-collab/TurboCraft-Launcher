@@ -1,0 +1,16 @@
+name: Preview APK build
+
+# Never publish or overwrite a release on a branch push. Distribution is a
+# separate, explicitly authorized pre-release operation.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  Build:
+    uses: ./.github/workflows/build.yml
+    with:
+      variant: Release
+    secrets: inherit
